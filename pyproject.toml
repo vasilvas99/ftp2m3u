@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.12"
 dependencies = [
+    "fsspec>=2026.9.0",
+    "pymediainfo>=7.0.1",
     "sv-ttk>=2.6.1",
     "universal-pathlib>=0.3.10",
 ]
