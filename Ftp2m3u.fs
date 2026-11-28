@@ -79,7 +79,7 @@ module Ftp2m3u =
       match rightListboxItems with
       | head :: tail ->
         m3uFileContent
-        + "##EXTINF:-1,"
+        + "#EXTINF:-1,"
         + getFileName head.EntryPath
         + "\n"
         + pathToFtp head
