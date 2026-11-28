@@ -47,10 +47,10 @@ module Ftp2m3u =
   let connectFtp host port user password =
     try
       let client = new FtpClient(host = host, port = port, user = user, pass = password)
-      client.AutoConnect() |> ignore
+      client.Connect() |> ignore
       Some client
     with ex ->
-      None
+      None // Add proper error message for the end user
 
   let fileToM3uPath host port username password path =
     let stripped_path =
