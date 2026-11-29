@@ -189,8 +189,8 @@ module Ftp2m3u =
 
       Grid.create
         [
-          Grid.rowDefinitions "Auto, *"
-          Grid.rowSpacing 50
+          Grid.rowDefinitions "Auto, Auto, *"
+          Grid.rowSpacing 5
           Grid.children
             [
 
@@ -208,7 +208,7 @@ module Ftp2m3u =
                       TextBox.create
                         [
                           TextBox.placeHolderText "Host"
-                          TextBox.width 150.0
+                          TextBox.width 500.0
                           TextBox.onTextChanged (fun text -> ftpHost.Set text)
                         ]
 
@@ -258,11 +258,37 @@ module Ftp2m3u =
                         ]
                     ]
                 ]
-
-              // Main content
+              // Current dir shower
               Grid.create
                 [
                   Grid.row 1
+                  Grid.columnDefinitions "6*, *"
+                  Grid.columnSpacing 10.0
+                  Grid.horizontalAlignment HorizontalAlignment.Stretch
+                  Grid.children
+                    [
+                      TextBox.create
+                        [
+                          Grid.column 0
+                          TextBox.text (currentDir.Current.ToString())
+                          TextBox.isReadOnly true
+                          TextBox.horizontalAlignment HorizontalAlignment.Stretch
+                        ]
+                      Button.create
+                        [
+                          Grid.column 1
+                          Button.content "Up one dir"
+                          Button.onClick rightTapAction
+                          Button.horizontalAlignment HorizontalAlignment.Stretch
+                          Button.horizontalContentAlignment HorizontalAlignment.Center
+                          Button.verticalAlignment VerticalAlignment.Center
+                        ]
+                    ]
+                ]
+              // Main content
+              Grid.create
+                [
+                  Grid.row 2
                   Grid.columnDefinitions "*,Auto,*"
                   Grid.children
                     [

@@ -6,6 +6,9 @@ open Avalonia.Input
 open Avalonia.Themes.Fluent
 open Avalonia.FuncUI.Hosts
 open Avalonia.Styling
+open FFMpegCore
+open FFMpegCore.Extensions.Downloader
+open System
 
 type MainWindow() as this =
   inherit HostWindow()
@@ -33,4 +36,9 @@ module Program =
 
   [<EntryPoint>]
   let main (args: string[]) =
+    GlobalFFOptions.Configure(fun options -> options.BinaryFolder <- "./ffmpeg-bins")
+
+    if not (IO.File.Exists "./ffmpeg-bins/ffprobe.exe") then
+      FFMpegDownloader.DownloadBinariesAsync().GetAwaiter().GetResult() |> ignore
+
     AppBuilder.Configure<App>().UsePlatformDetect().UseSkia().StartWithClassicDesktopLifetime(args)
